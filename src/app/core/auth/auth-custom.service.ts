@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { LoginUserDto, RegisterUserDto, User } from '../models/user';
 import { Router } from '@angular/router';
 import { Observable, map, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 interface AuthResponse {
   token: string;
@@ -13,7 +14,7 @@ interface AuthResponse {
   providedIn: 'root',
 })
 export class AuthCustomService {
-  private readonly apiUrl = 'http://localhost:3000/api/v1/auth';
+    private readonly apiUrl = `${environment.apiUri}/auth`;
 
   private http = inject(HttpClient);
   private router = inject(Router);
